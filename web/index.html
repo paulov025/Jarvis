@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JARVIS</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>JARVIS</h1>
+
+    <div class="circle"></div>
+    <h1>JARVIS</h1>
+
+    <h2>💡 Luz</h2>
+    <button onclick="ligar()">Ligar</button>
+    <button onclick="desligar()">Desligar</button>
+
+    <h2>🌐 Navegadores</h2>
+    <button onclick="abrirChrome()">Abrir Chrome</button>
+    <button onclick="fecharChrome()">Fechar Chrome</button>
+
+    <button onclick="abrirOpera()">Abrir Opera</button>
+    <button onclick="fecharOpera()">Fechar Opera</button>
+
+    <h2>💻 Programas</h2>
+    <button onclick="abrirVS()">Abrir VS Code</button>
+    <button onclick="fecharVS()">Fechar VS Code</button>
+
+    <button onclick="abrirCalc()">Abrir Calculadora</button>
+    <button onclick="fecharCalc()">Fechar Calculadora</button>
+
+    <h2>😴 Sistema</h2>
+    <button onclick="descanso()">Modo Descanso</button>
+
+    <h2>🤖 Chat com Jarvis</h2>
+
+    <div id="chatBox"></div>
+
+    <input type="text" id="msg" placeholder="Digite algo..." />
+    <button onclick="enviar()">Enviar</button>
+
+    <script>
+      function ligar() {
+        fetch("/ligar");
+      }
+      function desligar() {
+        fetch("/desligar");
+      }
+
+      function abrirChrome() {
+        fetch("/abrir_chrome");
+      }
+      function fecharChrome() {
+        fetch("/fechar_chrome");
+      }
+
+      function abrirOpera() {
+        fetch("/abrir_opera");
+      }
+      function fecharOpera() {
+        fetch("/fechar_opera");
+      }
+
+      function abrirVS() {
+        fetch("/abrir_vscode");
+      }
+      function fecharVS() {
+        fetch("/fechar_vscode");
+      }
+
+      function abrirCalc() {
+        fetch("/abrir_calc");
+      }
+      function fecharCalc() {
+        fetch("/fechar_calc");
+      }
+
+      function descanso() {
+        fetch("/modo_descanso");
+      }
+      async function enviar() {
+        let msg = document.getElementById("msg").value;
+
+        let chatBox = document.getElementById("chatBox");
+
+        chatBox.innerHTML += "<p><b>Você:</b> " + msg + "</p>";
+
+        let resposta = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mensagem: msg }),
+        });
+
+        let data = await resposta.json();
+
+        chatBox.innerHTML += "<p><b>Jarvis:</b> " + data.resposta + "</p>";
+
+        document.getElementById("msg").value = "";
+      }
+    </script>
+  </body>
+</html>
