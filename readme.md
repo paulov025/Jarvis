@@ -9,6 +9,7 @@ Este é o **Jarvis**, um projeto de assistente virtual em Python capaz de ouvir 
 *   🎤 **Reconhecimento de Voz:** Ouve comandos através do microfone em tempo real.
 *   🗣️ **Síntese de Voz (TTS):** Responde os comandos por voz de forma humanizada.
 *   🔌 **Conexão Serial:** Envia e recebe dados para controle de hardware externo.
+*   Esse projeto tambem possuir forma web.(ela fuciona como um controle remoto do computador)
 
 ---
 
@@ -20,6 +21,7 @@ O projeto foi desenvolvido em **Python 3.12** utilizando as seguintes biblioteca
 *   [PyAudio](https://pypi.org/project/PyAudio/) - Driver essencial para comunicação com o microfone no Windows.
 *   [pyttsx3](https://pypi.org/project/pyttsx3/) - Motor de conversão de texto em fala (funciona offline).
 *   [pySerial](https://pypi.org/project/pyserial/) - Para comunicação com placas Arduino / Portas COM.
+*   esse projeto foi desenvolvido com auxilio de I.A
 
 ---
 
@@ -37,7 +39,3 @@ jarvis projeto/
 ├── jarvis/
 │   └── main.py          # Arquivo principal de execução do Jarvis
 └── README.md            # Documentação do projeto (este arquivo)
-
-
-##esse projeto tambem possui forma web
-a parte web dele fuciona como um controle remoto do computador
