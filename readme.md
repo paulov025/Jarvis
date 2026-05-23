@@ -37,3 +37,7 @@ jarvis projeto/
 ├── jarvis/
 │   └── main.py          # Arquivo principal de execução do Jarvis
 └── README.md            # Documentação do projeto (este arquivo)
+
+
+##esse projeto tambem possui forma web
+a parte web dele fuciona como um controle remoto do computador
